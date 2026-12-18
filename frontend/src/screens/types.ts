@@ -8,6 +8,7 @@ export type SessionForm = {
   bowDivision: string;
   sessionType: string;
   arrowsPerEnd: number;
+  ends: number;
   notes: string;
   weatherInfo: string;
   equipmentConfig: string;

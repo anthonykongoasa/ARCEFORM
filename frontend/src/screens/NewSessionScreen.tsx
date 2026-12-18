@@ -55,6 +55,16 @@ export default function NewSessionScreen({
           <input value={form.bowDivision} onChange={(event) => setForm({ ...form, bowDivision: event.target.value })} />
         </label>
         <label>
+          Number of ends
+          <input
+            type="number"
+            min={1}
+            step={1}
+            value={form.ends}
+            onChange={(event) => setForm({ ...form, ends: Number(event.target.value) })}
+          />
+        </label>
+        <label>
           Arrows per end
           <select value={form.arrowsPerEnd} onChange={(event) => setForm({ ...form, arrowsPerEnd: Number(event.target.value) })}>
             <option value={3}>3</option>

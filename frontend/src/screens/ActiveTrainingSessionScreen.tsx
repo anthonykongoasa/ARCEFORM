@@ -37,6 +37,8 @@ export default function ActiveTrainingSessionScreen({
   onVisionAnalysis,
   onSaveEnd,
 }: ActiveTrainingSessionScreenProps) {
+  const sessionComplete = session.ends.length >= session.plannedEnds;
+
   return (
     <main className="main-grid">
       <section className="panel primary-panel">
@@ -81,7 +83,9 @@ export default function ActiveTrainingSessionScreen({
           <div><strong>Notes:</strong> {session.notes || '—'}</div>
         </div>
         <div className="end-actions">
-          <button className="primary" onClick={onSaveEnd}>Save end</button>
+          <button className="primary" onClick={onSaveEnd} disabled={sessionComplete}>
+            {sessionComplete ? 'Session complete' : 'Save end'}
+          </button>
           <button onClick={() => setArrows([])}>Clear arrows</button>
         </div>
       </section>
@@ -89,7 +93,7 @@ export default function ActiveTrainingSessionScreen({
       <aside className="panel side-panel">
         <div className="section-header"><h3>End overview</h3></div>
         <div className="current-end-summary">
-          <strong>End {currentEndNumber}</strong>
+          <strong>{sessionComplete ? 'All planned ends saved' : `End ${currentEndNumber} of ${session.plannedEnds}`}</strong>
           <span>{runningScore} pts</span>
         </div>
         <div className="arrow-list">

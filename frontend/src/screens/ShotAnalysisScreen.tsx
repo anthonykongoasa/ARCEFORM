@@ -25,16 +25,22 @@ export default function ShotAnalysisScreen({ session, analysis, onReview }: Shot
         <StatCard label="Bias" value={`${summary.leftRightBias.toFixed(2)}, ${summary.highLowBias.toFixed(2)}`} />
       </div>
       <div className="chart-card">
-        <h3>Score distribution</h3>
+        <h3>Score Distribution</h3>
         <ScoreChart session={session} />
       </div>
+      
+      <div className = "arrow-distribution">
+        <h4>Arrow Distribution</h4>
+
+      </div>  
+        
       <div className="ai-panel">
         <button className="primary" onClick={onReview}>Ask AI for pattern review</button>
         {analysis ? (
           <div className="insight-box">
             {insightGroups.map(([key, value]) => (
               <div key={key}>
-                <h4>{key}</h4>
+                <h5>{key}</h5>
                 <ul>{value.map((entry) => <li key={entry}>{entry}</li>)}</ul>
               </div>
             ))}

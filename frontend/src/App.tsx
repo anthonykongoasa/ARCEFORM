@@ -18,6 +18,7 @@ const defaultSessionForm: SessionForm = {
   bowDivision: 'Barebow',
   sessionType: 'Practice',
   arrowsPerEnd: 6,
+  ends: 12,
   notes: '',
   weatherInfo: '',
   equipmentConfig: '',
@@ -28,8 +29,8 @@ function App() {
   const [sessions, setSessions] = useState<SessionRecord[]>([]);
   const [currentSessionId, setCurrentSessionId] = useState<string | null>(null);
   const [sessionForm, setSessionForm] = useState(defaultSessionForm);
-  const [currentEndNumber, setCurrentEndNumber] = useState(1);
   const [arrows, setArrows] = useState<ArrowRecord[]>([]);
+
   const [selectedArrowId, setSelectedArrowId] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('new');
   const [viewMode, setViewMode] = useState<'setup' | 'session'>('setup');
@@ -40,6 +41,8 @@ function App() {
 
   const currentSession = sessions.find((session) => session.id === currentSessionId) ?? null;
   const arrowsPerEnd = currentSession?.arrowsPerEnd ?? sessionForm.arrowsPerEnd;
+  const plannedEnds = currentSession?.plannedEnds ?? sessionForm.ends;
+  const currentEndNumber = (currentSession?.ends.length ?? 0) + 1;
 
   const continueToDemo = () => {
     sessionStorage.setItem('form-demo-session', 'active');
@@ -70,13 +73,17 @@ function App() {
       setError('Create a session before saving an end.');
       return;
     }
+    if (currentSession.ends.length >= currentSession.plannedEnds) {
+      setError(`This session is limited to ${currentSession.plannedEnds} ends.`);
+      return;
+    }
     if (arrows.length > arrowsPerEnd) {
       setError(`An end can contain no more than ${arrowsPerEnd} arrows.`);
       return;
     }
 
     const payload = {
-      endNumber: currentEndNumber,
+      endNumber: currentSession.ends.length + 1,
       arrows: arrows.map((arrow, index) => ({
         ...arrow,
         arrowNumber: index + 1,
@@ -97,12 +104,16 @@ function App() {
     }
 
     setArrows([]);
-    setCurrentEndNumber((value) => value + 1);
     setSelectedArrowId(null);
     await loadSessions();
   };
 
   const createSession = async () => {
+    if (!Number.isInteger(sessionForm.ends) || sessionForm.ends < 1) {
+      setError('Enter a whole number of planned ends greater than zero.');
+      return;
+    }
+
     setLoading(true);
     setError('');
     try {
@@ -111,6 +122,7 @@ function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...sessionForm,
+          plannedEnds: sessionForm.ends,
           date: new Date().toISOString(),
         }),
       });
@@ -122,7 +134,6 @@ function App() {
       const created = await response.json();
       setSessions((current) => sortSessionsByDate([...current, created]));
       setCurrentSessionId(created.id);
-      setCurrentEndNumber(1);
       setArrows([]);
       setViewMode('session');
       setActiveTab('new');
@@ -200,7 +211,7 @@ function App() {
   const totalArrowCount = completedArrowCount + arrows.length;
   const runningAverage = totalArrowCount ? (totalSavedScore + runningScore) / totalArrowCount : 0;
   const totalSessionScore = totalSavedScore + runningScore;
-  const totalPossibleScore = ((currentSession?.ends.length ?? 0) + 1) * arrowsPerEnd * 10;
+  const totalPossibleScore = plannedEnds * arrowsPerEnd * 10;
 
   if (!isDemoLoggedIn) {
     return <LoginScreen onContinue={continueToDemo} />;
@@ -270,7 +281,7 @@ function App() {
     : activeTab === 'analysis'
       ? 'Inspect your scoring patterns and session trends.'
       : activeTab === 'screens'
-        ? 'A directory of the FORM workspace screens.'
+        ? 'A directory of the ARCEFORM workspace screens.'
       : 'Set up a round and start recording your shots.';
   const recordedArrowCount = sessions.reduce(
     (total, session) => total + session.ends.reduce((endTotal, end) => endTotal + end.arrows.length, 0),
@@ -454,7 +465,7 @@ function WorkspaceSidebar({ activeTab, onSelect }: { activeTab: WorkspaceTab; on
     <aside className="workspace-sidebar">
       <div className="brand">
         <span className="brand-mark" aria-hidden="true"><span /></span>
-        <span><strong>FORM</strong><small>ARCHERY PERFORMANCE</small></span>
+        <span><strong>ARCEFORM</strong><small>ARCHERY PERFORMANCE</small></span>
       </div>
       <div className="sidebar-section-label">Athlete workspace</div>
       <nav className="sidebar-nav" aria-label="Workspace navigation">

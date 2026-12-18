@@ -49,6 +49,7 @@ function normalizeSession(session: any) {
     bowDivision: session.bowDivision ?? 'Barebow',
     sessionType: session.sessionType ?? 'Practice',
     arrowsPerEnd: Number(session.arrowsPerEnd ?? 6),
+    plannedEnds: Number(session.plannedEnds ?? 12),
     notes: session.notes ?? '',
     weatherInfo: session.weatherInfo ?? '',
     equipmentConfig: session.equipmentConfig ?? '',
@@ -83,9 +84,16 @@ app.get('/api/sessions', (_req, res) => {
 });
 
 app.post('/api/sessions', (req, res) => {
+  const plannedEnds = Number(req.body?.plannedEnds);
+  if (!Number.isInteger(plannedEnds) || plannedEnds < 1) {
+    res.status(400).json({ message: 'Planned ends must be a whole number greater than zero.' });
+    return;
+  }
+
   const store = readStore();
   const session = normalizeSession({
     ...req.body,
+    plannedEnds,
     date: req.body.date ?? new Date().toISOString(),
     id: randomUUID(),
     ends: [],
@@ -101,6 +109,12 @@ app.post('/api/sessions/:sessionId/ends', (req, res) => {
   const session = store.sessions.find((entry: any) => entry.id === req.params.sessionId);
   if (!session) {
     res.status(404).json({ message: 'Session not found' });
+    return;
+  }
+
+  const plannedEnds = Number(session.plannedEnds ?? 12);
+  if (session.ends.length >= plannedEnds) {
+    res.status(400).json({ message: `This session is limited to ${plannedEnds} ends.` });
     return;
   }
 
@@ -163,5 +177,5 @@ app.post('/api/ai/analysis', (req, res) => {
 });
 
 app.listen(port, () => {
-  console.log(`Archery Shot Trainer API running at http://localhost:${port}`);
+  console.log(`ARCEFORM API running at http://localhost:${port}`);
 });

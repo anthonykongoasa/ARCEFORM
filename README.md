@@ -1,6 +1,6 @@
-# FORM — Archery Performance
+# ARCEFORM — Archery Performance
 
-FORM is an archery training workspace for recording ends, reviewing session history, and exploring performance analytics.
+ARCEFORM is an archery training workspace for recording ends, reviewing session history, and exploring performance analytics.
 
 ## Project layout
 

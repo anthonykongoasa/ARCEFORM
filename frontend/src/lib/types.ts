@@ -27,6 +27,7 @@ export type SessionRecord = {
   bowDivision: string;
   sessionType: string;
   arrowsPerEnd?: number;
+  plannedEnds: number;
   notes: string;
   weatherInfo: string;
   equipmentConfig: string;
