@@ -1,0 +1,14 @@
+export type WorkspaceTab = 'new' | 'history' | 'analysis' | 'screens';
+
+export type PreviewableScreen = Exclude<WorkspaceTab, 'screens'> | 'session' | 'login';
+
+export type SessionForm = {
+  distance: number;
+  targetType: string;
+  bowDivision: string;
+  sessionType: string;
+  arrowsPerEnd: number;
+  notes: string;
+  weatherInfo: string;
+  equipmentConfig: string;
+};

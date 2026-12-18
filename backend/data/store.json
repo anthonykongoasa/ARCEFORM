@@ -543,6 +543,390 @@
           ]
         }
       ]
+    },
+    {
+      "id": "e3d5184b-9435-412a-8c6d-780f35180e2e",
+      "date": "2026-12-18T00:12:18.913Z",
+      "distance": 70,
+      "targetType": "WA 122 cm",
+      "bowDivision": "Barebow",
+      "sessionType": "Practice",
+      "arrowsPerEnd": 6,
+      "notes": "",
+      "weatherInfo": "",
+      "equipmentConfig": "",
+      "ends": [
+        {
+          "id": "e1ca8983-ebbb-44a9-ab10-0e48f6e5494e",
+          "endNumber": 1,
+          "totalScore": 10,
+          "arrows": [
+            {
+              "id": "49db20a0-c76e-43ec-8ac3-c95464ecae75",
+              "arrowNumber": 1,
+              "x": 0.010537027310924303,
+              "y": 0.008370535714285714,
+              "score": 10,
+              "detectionMethod": "manual"
+            }
+          ]
+        },
+        {
+          "id": "b0d09cb5-bda1-45b1-908a-052bc1418902",
+          "endNumber": 2,
+          "totalScore": 0,
+          "arrows": []
+        }
+      ]
+    },
+    {
+      "id": "77667bac-e502-48c1-bafb-9c15b3763283",
+      "date": "2026-12-18T00:16:43.155Z",
+      "distance": 70,
+      "targetType": "WA 122 cm",
+      "bowDivision": "Barebow",
+      "sessionType": "Practice",
+      "arrowsPerEnd": 6,
+      "notes": "",
+      "weatherInfo": "",
+      "equipmentConfig": "",
+      "ends": []
+    },
+    {
+      "id": "77d2ee3d-43b6-4e32-b8c4-f55bfc565e83",
+      "date": "2026-12-18T00:28:37.530Z",
+      "distance": 70,
+      "targetType": "WA 122 cm",
+      "bowDivision": "Barebow",
+      "sessionType": "Practice",
+      "arrowsPerEnd": 6,
+      "notes": "",
+      "weatherInfo": "",
+      "equipmentConfig": "",
+      "ends": [
+        {
+          "id": "ea6b7d0f-331f-4d9c-9736-7e4b7b19ffe6",
+          "endNumber": 1,
+          "totalScore": 56,
+          "arrows": [
+            {
+              "id": "386e20d0-946d-4e75-90e8-afdf21f6262e",
+              "arrowNumber": 1,
+              "x": -0.20374868697478993,
+              "y": -0.07878151260504197,
+              "score": 8,
+              "detectionMethod": "manual"
+            },
+            {
+              "id": "7d72b942-dd1f-4949-a310-7fb4dd2e0565",
+              "arrowNumber": 2,
+              "x": 0.042049632352941235,
+              "y": -0.0031512605042016695,
+              "score": 10,
+              "detectionMethod": "manual"
+            },
+            {
+              "id": "44f16198-43e8-4c0b-a18f-686942b03677",
+              "arrowNumber": 3,
+              "x": -0.039883140756302525,
+              "y": 0.07878151260504197,
+              "score": 10,
+              "detectionMethod": "manual"
+            },
+            {
+              "id": "c3eddd7f-6c4d-4958-b73b-3cd7b391e749",
+              "arrowNumber": 4,
+              "x": -0.039883140756302525,
+              "y": -0.015756302521008347,
+              "score": 10,
+              "detectionMethod": "manual"
+            },
+            {
+              "id": "c473586d-5ccc-40db-88e5-57b27039deb0",
+              "arrowNumber": 5,
+              "x": 0.00420988707983191,
+              "y": 0.12142200630252097,
+              "score": 9,
+              "detectionMethod": "manual"
+            },
+            {
+              "id": "85e8d366-9501-49de-a832-9997fa42d7b4",
+              "arrowNumber": 6,
+              "x": -0.11551339285714284,
+              "y": -0.12920168067226892,
+              "score": 9,
+              "detectionMethod": "manual"
+            }
+          ]
+        },
+        {
+          "id": "5b16f932-c70b-4d87-80a8-34d1a0fb789d",
+          "endNumber": 2,
+          "totalScore": 49,
+          "arrows": [
+            {
+              "id": "9279f21e-874e-406a-a0f6-7a051ca87d34",
+              "arrowNumber": 1,
+              "x": 0.008124343487394943,
+              "y": 0.04761357668067226,
+              "score": 10,
+              "detectionMethod": "manual"
+            },
+            {
+              "id": "3e1f621f-4ed2-47ef-b1fb-f69e0064e2a8",
+              "arrowNumber": 2,
+              "x": -0.0319803702731093,
+              "y": 0.017775078781512615,
+              "score": 10,
+              "detectionMethod": "manual"
+            },
+            {
+              "id": "05a2fa48-ee4d-4be8-b0fd-9eafcb14f0e9",
+              "arrowNumber": 3,
+              "x": 0.1302849264705882,
+              "y": 0.022058823529411686,
+              "score": 9,
+              "detectionMethod": "manual"
+            },
+            {
+              "id": "76028778-8e9a-4b8f-98ce-328be0f37159",
+              "arrowNumber": 4,
+              "x": -0.002068014705882375,
+              "y": 0.022058823529411686,
+              "score": 10,
+              "detectionMethod": "manual"
+            },
+            {
+              "id": "fe781881-67f3-4935-871a-3657bc9ccf8f",
+              "arrowNumber": 5,
+              "x": -0.00541622899159659,
+              "y": 0.009798450630252229,
+              "score": 10,
+              "detectionMethod": "manual"
+            }
+          ]
+        },
+        {
+          "id": "d3688e98-75ab-4ab0-99a9-aef0ec45ec5b",
+          "endNumber": 3,
+          "totalScore": 54,
+          "arrows": [
+            {
+              "id": "dac42bba-3edb-458d-8e2c-471d97984f0f",
+              "arrowNumber": 1,
+              "x": 0.029444590336134557,
+              "y": -0.022058823529411686,
+              "score": 10,
+              "detectionMethod": "manual"
+            },
+            {
+              "id": "f9d49f82-e83e-4a4d-8db3-527751f32685",
+              "arrowNumber": 2,
+              "x": 0.042049632352941235,
+              "y": -0.0661764705882353,
+              "score": 10,
+              "detectionMethod": "manual"
+            },
+            {
+              "id": "d53c8d0b-ff94-413c-aad3-7d70e46f419f",
+              "arrowNumber": 3,
+              "x": -0.19114364495798314,
+              "y": 0.09768907563025223,
+              "score": 8,
+              "detectionMethod": "manual"
+            },
+            {
+              "id": "3f088d59-4abf-4a37-9e06-3a99a8a9e969",
+              "arrowNumber": 4,
+              "x": -0.09660582983193282,
+              "y": -0.34348739495798314,
+              "score": 7,
+              "detectionMethod": "manual"
+            },
+            {
+              "id": "e248e391-e818-4e03-933b-76c4da50e079",
+              "arrowNumber": 5,
+              "x": -0.039883140756302525,
+              "y": 0.15441176470588228,
+              "score": 9,
+              "detectionMethod": "manual"
+            },
+            {
+              "id": "1257b733-07e8-49cd-bf53-155d44db7de0",
+              "arrowNumber": 6,
+              "x": -0.039883140756302525,
+              "y": -0.0031512605042016695,
+              "score": 10,
+              "detectionMethod": "manual"
+            }
+          ]
+        },
+        {
+          "id": "d8c47e67-8395-4fb1-b71d-6ab973dbb08e",
+          "endNumber": 4,
+          "totalScore": 60,
+          "arrows": [
+            {
+              "id": "344912b0-7afd-4dc5-a5bb-61cccaf3e104",
+              "arrowNumber": 1,
+              "x": -0.02727809873949585,
+              "y": 0.009453781512605008,
+              "score": 10,
+              "detectionMethod": "manual"
+            },
+            {
+              "id": "e4893023-c208-4e8c-8b44-971dd8f8c1d2",
+              "arrowNumber": 2,
+              "x": -0.01595325630252101,
+              "y": -0.025382418592436964,
+              "score": 10,
+              "detectionMethod": "manual"
+            },
+            {
+              "id": "4328a634-cc89-468b-a294-c1813725d874",
+              "arrowNumber": 3,
+              "x": -0.0040621717436974715,
+              "y": 0.04776129201680658,
+              "score": 10,
+              "detectionMethod": "manual"
+            },
+            {
+              "id": "e19042d9-981c-4f90-afb4-64433b28589a",
+              "arrowNumber": 4,
+              "x": 0.06725971638655459,
+              "y": 0.04726890756302504,
+              "score": 10,
+              "detectionMethod": "manual"
+            },
+            {
+              "id": "83b98b32-95e1-4bdc-bea4-29d8d1ee7a2a",
+              "arrowNumber": 5,
+              "x": -0.011940323004201645,
+              "y": 0.03587020745798316,
+              "score": 10,
+              "detectionMethod": "manual"
+            },
+            {
+              "id": "4f03bf89-d203-4086-98f8-1c29181749ae",
+              "arrowNumber": 6,
+              "x": 0.06095719537815125,
+              "y": 0.022058823529411686,
+              "score": 10,
+              "detectionMethod": "manual"
+            }
+          ]
+        },
+        {
+          "id": "4df034e7-6945-40ad-b2a4-612151d4e9e4",
+          "endNumber": 5,
+          "totalScore": 57,
+          "arrows": [
+            {
+              "id": "94395905-231b-475e-88e1-fc146a231eec",
+              "arrowNumber": 1,
+              "x": -0.033580619747899186,
+              "y": 0.0031512605042016695,
+              "score": 10,
+              "detectionMethod": "manual"
+            },
+            {
+              "id": "cfe1fbdc-ab41-46c9-8aef-3523941c7532",
+              "arrowNumber": 2,
+              "x": -0.002068014705882375,
+              "y": 0.0031512605042016695,
+              "score": 10,
+              "detectionMethod": "manual"
+            },
+            {
+              "id": "55c74229-8770-477b-950f-d8e802a4947e",
+              "arrowNumber": 3,
+              "x": -0.08400078781512602,
+              "y": -0.059873949579831956,
+              "score": 10,
+              "detectionMethod": "manual"
+            },
+            {
+              "id": "894dc5fa-6596-4cca-a4d7-001e7451a46a",
+              "arrowNumber": 4,
+              "x": -0.008370535714285714,
+              "y": -0.059873949579831956,
+              "score": 10,
+              "detectionMethod": "manual"
+            },
+            {
+              "id": "fb679a07-70fe-4c44-8561-ac9fc868ec79",
+              "arrowNumber": 5,
+              "x": -0.17223608193277312,
+              "y": -0.12920168067226892,
+              "score": 8,
+              "detectionMethod": "manual"
+            },
+            {
+              "id": "97af5395-0f65-4f69-9936-2463f8d65460",
+              "arrowNumber": 6,
+              "x": 0.029444590336134557,
+              "y": -0.1418067226890756,
+              "score": 9,
+              "detectionMethod": "manual"
+            }
+          ]
+        },
+        {
+          "id": "195be855-b809-4d84-9384-fd776858bb6a",
+          "endNumber": 6,
+          "totalScore": 54,
+          "arrows": [
+            {
+              "id": "139659b6-048c-4987-94aa-9afd4c57723c",
+              "arrowNumber": 1,
+              "x": -0.0202370010504202,
+              "y": -0.0003446691176469832,
+              "score": 10,
+              "detectionMethod": "manual"
+            },
+            {
+              "id": "dbb70c16-66bc-4b35-92bb-c2df422d2c73",
+              "arrowNumber": 2,
+              "x": -0.02097557773109239,
+              "y": -0.1418067226890756,
+              "score": 9,
+              "detectionMethod": "manual"
+            },
+            {
+              "id": "4433c31a-686d-4c8d-85c1-9b5e3416a5a7",
+              "arrowNumber": 3,
+              "x": -0.17477186186974786,
+              "y": -0.15352547268907565,
+              "score": 8,
+              "detectionMethod": "manual"
+            },
+            {
+              "id": "74abb9d3-72b8-4cdb-8ffb-910f43c7ce64",
+              "arrowNumber": 4,
+              "x": 0.07356223739495793,
+              "y": -0.09768907563025199,
+              "score": 9,
+              "detectionMethod": "manual"
+            },
+            {
+              "id": "31e35c43-3ecd-474c-8866-814a486a23cd",
+              "arrowNumber": 5,
+              "x": 0.06095719537815125,
+              "y": -0.12920168067226892,
+              "score": 9,
+              "detectionMethod": "manual"
+            },
+            {
+              "id": "55c8f5b9-9d4c-41bf-ad72-c14fe702713c",
+              "arrowNumber": 6,
+              "x": -0.033580619747899186,
+              "y": -0.18592436974789922,
+              "score": 9,
+              "detectionMethod": "manual"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

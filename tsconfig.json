@@ -18,5 +18,5 @@
     "types": ["vitest/globals", "node"],
     "baseUrl": "."
   },
-  "include": ["src", "server", "vite.config.ts", "vitest.config.ts"]
+  "include": ["frontend/src", "backend/src", "vite.config.ts", "vitest.config.ts"]
 }

@@ -4,13 +4,13 @@ import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { buildFallbackAiInsight, validateAiInsight } from '../src/lib/ai';
+import { buildFallbackAiInsight, validateAiInsight } from '../../frontend/src/lib/ai';
 
 dotenv.config();
 
 const app = express();
 const port = Number(process.env.PORT ?? 3001);
-const dataDir = path.join(process.cwd(), 'server-data');
+const dataDir = path.join(process.cwd(), 'backend', 'data');
 const storePath = path.join(dataDir, 'store.json');
 
 const emptyStore = { sessions: [] };
@@ -104,7 +104,14 @@ app.post('/api/sessions/:sessionId/ends', (req, res) => {
     return;
   }
 
-  const arrows = Array.isArray(req.body.arrows) ? req.body.arrows.map((arrow: any, index: number) => ({
+  const requestedArrows = Array.isArray(req.body.arrows) ? req.body.arrows : [];
+  const arrowsPerEnd = Number(session.arrowsPerEnd ?? 6);
+  if (requestedArrows.length > arrowsPerEnd) {
+    res.status(400).json({ message: `An end can contain no more than ${arrowsPerEnd} arrows.` });
+    return;
+  }
+
+  const arrows = requestedArrows.map((arrow: any, index: number) => ({
     id: randomUUID(),
     arrowNumber: Number(arrow.arrowNumber ?? index + 1),
     x: Number(arrow.x ?? 0),
@@ -112,7 +119,7 @@ app.post('/api/sessions/:sessionId/ends', (req, res) => {
     score: Number(arrow.score ?? 0),
     detectionMethod: arrow.detectionMethod ?? 'manual',
     confidence: arrow.confidence ?? undefined,
-  })) : [];
+  }));
 
   const end = {
     id: randomUUID(),

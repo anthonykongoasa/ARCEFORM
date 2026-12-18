@@ -1,0 +1,125 @@
+import type { ChangeEvent, Dispatch, SetStateAction } from 'react';
+import type { ArrowRecord, SessionRecord } from '../lib/types';
+import TargetEditor from './TargetEditor';
+import type { SessionForm } from './types';
+
+const targetOptions = ['WA 122 cm', 'WA 100 cm', 'WA 80 cm', 'WA 60 cm', 'WA 40 cm'];
+
+type NewSessionScreenProps = {
+  form: SessionForm;
+  setForm: Dispatch<SetStateAction<SessionForm>>;
+  currentSession: SessionRecord | null;
+  arrows: ArrowRecord[];
+  setArrows: Dispatch<SetStateAction<ArrowRecord[]>>;
+  selectedArrowId: string | null;
+  setSelectedArrowId: Dispatch<SetStateAction<string | null>>;
+  arrowsPerEnd: number;
+  loading: boolean;
+  visionPreview: unknown;
+  onCreateSession: () => void;
+  onVisionAnalysis: (event: ChangeEvent<HTMLInputElement>) => void;
+  onSaveEnd: () => void;
+};
+
+export default function NewSessionScreen({
+  form,
+  setForm,
+  currentSession,
+  arrows,
+  setArrows,
+  selectedArrowId,
+  setSelectedArrowId,
+  arrowsPerEnd,
+  loading,
+  visionPreview,
+  onCreateSession,
+  onVisionAnalysis,
+  onSaveEnd,
+}: NewSessionScreenProps) {
+  return (
+    <>
+      <div className="section-header"><h2>Session setup</h2></div>
+      <div className="session-form">
+        <label>
+          Distance (m)
+          <input type="number" value={form.distance} onChange={(event) => setForm({ ...form, distance: Number(event.target.value) })} />
+        </label>
+        <label>
+          Target type
+          <select value={form.targetType} onChange={(event) => setForm({ ...form, targetType: event.target.value })}>
+            {targetOptions.map((option) => <option key={option} value={option}>{option}</option>)}
+          </select>
+        </label>
+        <label>
+          Bow division
+          <input value={form.bowDivision} onChange={(event) => setForm({ ...form, bowDivision: event.target.value })} />
+        </label>
+        <label>
+          Arrows per end
+          <select value={form.arrowsPerEnd} onChange={(event) => setForm({ ...form, arrowsPerEnd: Number(event.target.value) })}>
+            <option value={3}>3</option>
+            <option value={6}>6</option>
+          </select>
+        </label>
+        <label>
+          Session type
+          <select value={form.sessionType} onChange={(event) => setForm({ ...form, sessionType: event.target.value })}>
+            <option value="Practice">Practice</option>
+            <option value="Competition">Competition</option>
+            <option value="Warmup">Warmup</option>
+          </select>
+        </label>
+        <label>
+          Notes
+          <textarea value={form.notes} onChange={(event) => setForm({ ...form, notes: event.target.value })} />
+        </label>
+        <label>
+          Weather
+          <input value={form.weatherInfo} onChange={(event) => setForm({ ...form, weatherInfo: event.target.value })} />
+        </label>
+        <label>
+          Equipment
+          <input value={form.equipmentConfig} onChange={(event) => setForm({ ...form, equipmentConfig: event.target.value })} />
+        </label>
+        <button className="primary" onClick={onCreateSession} disabled={loading}>
+          {loading ? 'Creating…' : 'Create session'}
+        </button>
+      </div>
+
+      {currentSession ? (
+        <>
+          <div className="section-header compact-header">
+            <h3>Current session</h3>
+            <span>{currentSession.targetType} • {currentSession.distance}m</span>
+          </div>
+          <div className="entry-methods">
+            <div className="entry-card">
+              <h4>Manual entry</h4>
+              <TargetEditor
+                arrows={arrows}
+                setArrows={setArrows}
+                selectedArrowId={selectedArrowId}
+                setSelectedArrowId={setSelectedArrowId}
+                arrowsPerEnd={arrowsPerEnd}
+              />
+            </div>
+            <div className="entry-card">
+              <h4>Photo analysis</h4>
+              <input type="file" accept="image/*" capture="environment" onChange={onVisionAnalysis} />
+              {visionPreview ? (
+                <div className="vision-preview">
+                  <h5>Detected target</h5>
+                  <pre>{JSON.stringify(visionPreview, null, 2)}</pre>
+                </div>
+              ) : <p className="muted">Upload a target photo to review AI-detected impacts.</p>}
+            </div>
+          </div>
+          <div className="end-actions">
+            <button className="primary" onClick={onSaveEnd}>Save end</button>
+            <button onClick={() => setArrows([])}>Clear arrows</button>
+          </div>
+        </>
+      ) : null}
+    </>
+  );
+}
